@@ -10,6 +10,12 @@
 #include <cstring>
 #include <string>
 #include <vector>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#include <commdlg.h>
+#endif
 
 static const u32 SHADE_RGB[4] = {0xFFE0F8D0, 0xFF88C070, 0xFF346856, 0xFF081820};
 
@@ -86,11 +92,27 @@ static void print_oam(GB& gb) {
 }
 
 int main(int argc, char** argv) {
-    if (argc < 2) {
+    std::string rom_path;
+    if (argc >= 2) {
+        rom_path = argv[1];
+    } else {
+#ifdef _WIN32
+        // Launched with no arguments (e.g. double-clicked): ask for a ROM.
+        char file[MAX_PATH] = "";
+        OPENFILENAMEA ofn{};
+        ofn.lStructSize = sizeof(ofn);
+        ofn.lpstrFilter = "Game Boy ROMs (*.gb)\0*.gb\0All files (*.*)\0*.*\0";
+        ofn.lpstrFile = file;
+        ofn.nMaxFile = MAX_PATH;
+        ofn.lpstrTitle = "Choose a Game Boy ROM";
+        ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST;
+        if (!GetOpenFileNameA(&ofn)) return 0;  // cancelled
+        rom_path = file;
+#else
         fprintf(stderr, "usage: gb <rom.gb> [--boot dmg_boot.bin] [--scale N]\n");
         return 2;
+#endif
     }
-    std::string rom_path = argv[1];
     std::string boot_path;
     int scale = 4;
     bool debug = false;
@@ -107,6 +129,9 @@ int main(int argc, char** argv) {
     GB gb;
     if (!gb.load_rom(rom_path)) {
         fprintf(stderr, "cannot load ROM: %s\n", rom_path.c_str());
+#ifdef _WIN32
+        MessageBoxA(nullptr, ("Cannot load ROM:\n" + rom_path).c_str(), "gb", MB_ICONERROR);
+#endif
         return 1;
     }
     if (!boot_path.empty() && !gb.load_bootrom(boot_path)) {

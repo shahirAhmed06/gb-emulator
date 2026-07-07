@@ -61,6 +61,11 @@ harness).
 gb path/to/game.gb [--boot dmg_boot.bin] [--scale N] [--debug] [--break XXXX]
 ```
 
+On Windows you can simply double-click `build\gb.exe` — with no arguments it
+opens a file dialog to choose a `.gb` ROM and starts playing. The exe is
+fully statically linked, so it can be copied anywhere (or shortcut-ed to the
+desktop) on its own.
+
 - Keys: arrows = d-pad, `Z` = A, `X` = B, `Enter` = Start, `RShift` = Select,
   `Space` = turbo (8×), `Esc` = quit.
 - Battery saves are written to `<rom>.sav` every 5 s and on exit; MBC3 RTC
