@@ -21,6 +21,8 @@ bool Cartridge::load(const std::string& rom_path) {
             mbc_ = MBC::None; battery_ = (type_byte_ == 0x09); break;
         case 0x01: case 0x02: case 0x03:
             mbc_ = MBC::MBC1; battery_ = (type_byte_ == 0x03); break;
+        case 0x05: case 0x06:
+            mbc_ = MBC::MBC2; battery_ = (type_byte_ == 0x06); break;
         case 0x0F: case 0x10:
             mbc_ = MBC::MBC3; battery_ = true; has_rtc_ = true; break;
         case 0x11: case 0x12: case 0x13:
@@ -43,6 +45,8 @@ bool Cartridge::load(const std::string& rom_path) {
     if (ram_banks_ == 0 && (type_byte_ == 0x02 || type_byte_ == 0x03))
         ram_banks_ = 1;
     ram_.assign(ram_banks_ * 0x2000u, 0xFF);
+    // MBC2 has 512x4 bits of built-in RAM regardless of the header RAM code.
+    if (mbc_ == MBC::MBC2) { ram_banks_ = 0; ram_.assign(0x200, 0xFF); }
 
     title_.assign(16, '\0');
     for (int i = 0; i < 16; i++) {
@@ -131,6 +135,13 @@ void Cartridge::write_rom(u16 addr, u8 v) {
         else if (addr < 0x6000) ram_bank_ = v & 0x03;
         else mbc1_mode_ = v & 1;
         break;
+    case MBC::MBC2:
+        // One register area; address bit 8 selects ROMB (set) vs RAMG (clear).
+        if (addr < 0x4000) {
+            if (addr & 0x100) { rom_bank_ = v & 0x0F; if (rom_bank_ == 0) rom_bank_ = 1; }
+            else ram_enable_ = (v & 0x0F) == 0x0A;
+        }
+        break;
     case MBC::MBC3:
         if (addr < 0x2000) ram_enable_ = (v & 0x0F) == 0x0A;
         else if (addr < 0x4000) { rom_bank_ = v & 0x7F; if (rom_bank_ == 0) rom_bank_ = 1; }
@@ -163,6 +174,8 @@ u8 Cartridge::read_ram(u16 addr) const {
         }
     }
     if (ram_.empty()) return 0xFF;
+    if (mbc_ == MBC::MBC2)  // 512 half-bytes echoed across A000-BFFF; high nibble open
+        return ram_[addr & 0x1FF] | 0xF0;
     size_t off = ram_offset() + (addr & 0x1FFF);
     return off < ram_.size() ? ram_[off] : 0xFF;
 }
@@ -179,6 +192,7 @@ void Cartridge::write_ram(u16 addr, u8 v) {
         }
     }
     if (ram_.empty()) return;
+    if (mbc_ == MBC::MBC2) { ram_[addr & 0x1FF] = v & 0x0F; return; }
     size_t off = ram_offset() + (addr & 0x1FFF);
     if (off < ram_.size()) ram_[off] = v;
 }

@@ -16,7 +16,7 @@ Every claim below is backed by a test ROM run by the bundled headless harness
 | Blargg `halt_bug` | **pass** |
 | Blargg `dmg_sound` (12 singles + combined) | **13/13 pass** |
 | **dmg-acid2** (framebuffer vs reference PNG) | **pass — 0/23040 pixels differ** |
-| Mooneye acceptance + emulator-only MBC1/MBC5 (86 DMG-applicable tests) | **84/86 pass** |
+| Mooneye acceptance + emulator-only MBC1/MBC2/MBC5 (93 DMG-applicable tests) | **91/93 pass** |
 
 The two remaining Mooneye failures (documented, see Known issues):
 `acceptance/ppu/intr_2_mode0_timing_sprites` (fails only the 10-sprites-at-X≥2
@@ -30,7 +30,7 @@ Passing highlights: all timer tests (`tim*`, `div_write`, `tima_*`,
 timing tests, all PPU STAT/LY tests (`intr_1_2`, `intr_2_*`, `stat_irq_blocking`,
 `stat_lyc_onoff`, `lcdon_timing`, `lcdon_write_timing`, `hblank_ly_scx_timing`,
 `vblank_stat_intr`), `boot_hwio`, `boot_regs`, serial `boot_sclk_align`, and
-the full MBC1/MBC5 emulator-only suites.
+the full MBC1/MBC2/MBC5 emulator-only suites.
 
 ## Building
 
@@ -110,7 +110,7 @@ core/            no SDL dependency
   apu.*          2 pulse (+sweep), wave, noise; frame sequencer off DIV;
                  length/trigger/power quirks; wave RAM access window +
                  retrigger corruption
-  cartridge.*    MBC0/1/3(+RTC)/5, battery saves
+  cartridge.*    MBC0/1/2/3(+RTC)/5, battery saves
   serial.*       clocked from DIV bit 8; harness capture
   joypad.*       matrix + interrupt
   disasm.*       SM83 disassembler (debugger)

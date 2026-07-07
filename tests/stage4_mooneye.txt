@@ -85,3 +85,10 @@ mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc5/rom_4Mb.
 mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc5/rom_512kb.gb
 mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc5/rom_64Mb.gb
 mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc5/rom_8Mb.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc2/bits_ramg.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc2/bits_romb.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc2/bits_unused.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc2/ram.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc2/rom_512kb.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc2/rom_1Mb.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/emulator-only/mbc2/rom_2Mb.gb

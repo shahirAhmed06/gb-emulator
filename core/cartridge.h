@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-// Cartridge with MBC0 (none), MBC1, MBC3 (+RTC), MBC5.
+// Cartridge with MBC0 (none), MBC1, MBC2, MBC3 (+RTC), MBC5.
 // RTC note: the MBC3 RTC is clocked from emulated cycles while running and the
 // wall-clock delta stored in the .sav footer is applied at load time
 // (standard 48-byte RTC .sav footer). It does not tick while the emulator is
@@ -27,7 +27,7 @@ public:
     u8 mbc_type_byte() const { return type_byte_; }
 
 private:
-    enum class MBC { None, MBC1, MBC3, MBC5 };
+    enum class MBC { None, MBC1, MBC2, MBC3, MBC5 };
 
     struct RTC {
         u8 s = 0, m = 0, h = 0, dl = 0, dh = 0;   // live registers
