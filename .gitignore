@@ -1,0 +1,16 @@
+# Build output: keep only the runnable executables and helper tooling.
+/build/*
+!/build/gb.exe
+!/build/gb_test.exe
+!/build/decode_screen.py
+!/build/font.bin
+
+# Battery saves and framebuffer / debug dumps.
+*.sav
+*.bmp
+
+# Editor and OS files.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

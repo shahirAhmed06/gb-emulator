@@ -1,0 +1,24 @@
+# Stage 1: Blargg CPU / timing suites
+# protocol|rom[|ref][|timeout_sec]
+blargg|tests/roms/blargg/cpu_instrs/individual/01-special.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/02-interrupts.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/03-op sp,hl.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/04-op r,imm.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/05-op rp.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/06-ld r,r.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/07-jr,jp,call,ret,rst.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/08-misc instrs.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/09-op r,r.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/10-bit ops.gb
+blargg|tests/roms/blargg/cpu_instrs/individual/11-op a,(hl).gb
+blargg|tests/roms/blargg/cpu_instrs/cpu_instrs.gb|
+blargg|tests/roms/blargg/instr_timing/instr_timing.gb
+blargg|tests/roms/blargg/mem_timing/individual/01-read_timing.gb
+blargg|tests/roms/blargg/mem_timing/individual/02-write_timing.gb
+blargg|tests/roms/blargg/mem_timing/individual/03-modify_timing.gb
+blargg|tests/roms/blargg/mem_timing/mem_timing.gb
+blargg|tests/roms/blargg/mem_timing-2/rom_singles/01-read_timing.gb
+blargg|tests/roms/blargg/mem_timing-2/rom_singles/02-write_timing.gb
+blargg|tests/roms/blargg/mem_timing-2/rom_singles/03-modify_timing.gb
+blargg|tests/roms/blargg/mem_timing-2/mem_timing.gb
+blargg|tests/roms/blargg/halt_bug.gb

@@ -1,0 +1,11 @@
+# PPU STAT-timing cluster + guards against regressions
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/intr_2_mode3_timing.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/intr_2_0_timing.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/intr_2_mode0_timing.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/intr_2_oam_ok_timing.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/intr_1_2_timing-GS.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/vblank_stat_intr-GS.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/stat_irq_blocking.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/stat_lyc_onoff.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/hblank_ly_scx_timing-GS.gb
+mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/intr_timing.gb
