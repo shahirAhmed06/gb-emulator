@@ -96,11 +96,18 @@ static bool load_reference(const std::string& path, std::vector<u8>& out, std::s
         }
     }
     std::sort(uniq.begin(), uniq.end(), [](const Col& a, const Col& b) { return a.lum > b.lum; });
+    // With 4 colors, rank order determines each shade. With fewer, rank
+    // ordering misassigns (e.g. black in a 3-color image would become shade 2,
+    // not 3), so map each color to the nearest of the 4 evenly spaced shades.
+    std::vector<u8> shade_of(uniq.size());
+    for (size_t k = 0; k < uniq.size(); k++)
+        shade_of[k] = (uniq.size() == 4) ? (u8)k
+                                         : (u8)(3 - (int)(uniq[k].lum / 255.0 * 3.0 + 0.5));
     out.resize(w * h);
     for (int i = 0; i < w * h; i++) {
         u32 rgb = (u32)((img[i * 3] << 16) | (img[i * 3 + 1] << 8) | img[i * 3 + 2]);
         for (size_t k = 0; k < uniq.size(); k++)
-            if (uniq[k].rgb == rgb) { out[i] = (u8)std::min<size_t>(k, 3); break; }
+            if (uniq[k].rgb == rgb) { out[i] = shade_of[k]; break; }
     }
     stbi_image_free(img);
     return true;

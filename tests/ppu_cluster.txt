@@ -9,3 +9,5 @@ mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/stat_irq_blo
 mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/stat_lyc_onoff.gb
 mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/ppu/hblank_ly_scx_timing-GS.gb
 mooneye|tests/roms/mooneye/mts-20240926-1737-443f6e1/acceptance/intr_timing.gb
+screenshot|tests/roms/dmg-acid2/dmg-acid2.gb|tests/roms/dmg-acid2/reference-dmg.png
+screenshot|tests/roms/mooneye/mts-20240926-1737-443f6e1/manual-only/sprite_priority.gb|tests/roms/mooneye/sprite_priority-expected.png
